@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitație pentru joi, 06.08.2026</title>
+  <style>
+    :root {
+      --ink: #3a2430;
+      --muted: #7d5365;
+      --rose: #d84f86;
+      --rose-dark: #a51f58;
+      --blush: #fff0f6;
+      --cream: #fffaf7;
+      --gold: #c8984c;
+      --white: rgba(255, 255, 255, 0.88);
+      --shadow: 0 24px 80px rgba(120, 29, 72, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 190, 213, 0.85), transparent 28%),
+        radial-gradient(circle at 85% 0%, rgba(255, 232, 173, 0.55), transparent 26%),
+        linear-gradient(135deg, #fff7fb 0%, #ffd9e8 46%, #fff8ee 100%);
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 20px rgba(216, 79, 134, 0.65);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(110vh) scale(0.5);
+        opacity: 0;
+      }
+      15%,
+      80% {
+        opacity: 0.75;
+      }
+      to {
+        transform: translateY(-15vh) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 54px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 54px);
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+    }
+
+    .letter,
+    .panel,
+    .card,
+    .modal {
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .letter {
+      border-radius: 8px;
+      padding: clamp(26px, 5vw, 54px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(200, 152, 76, 0.38);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--rose-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.45rem, 7vw, 5.7rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+      color: #7a153e;
+    }
+
+    .lead {
+      max-width: 62ch;
+      margin: 24px 0 0;
+      color: #553243;
+      font-size: clamp(1.03rem, 2vw, 1.22rem);
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin-top: 22px;
+      color: var(--rose-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-style: italic;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0 20px;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      box-shadow: 0 14px 28px rgba(165, 31, 88, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(165, 31, 88, 0.32);
+    }
+
+    .btn.secondary {
+      color: var(--rose-dark);
+      background: #fff;
+      border: 1px solid rgba(216, 79, 134, 0.32);
+      box-shadow: none;
+    }
+
+    .panel {
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .date-box {
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      border-radius: 8px;
+      color: #fff;
+      text-align: center;
+      background:
+        linear-gradient(rgba(95, 16, 52, 0.2), rgba(95, 16, 52, 0.28)),
+        linear-gradient(135deg, #d84f86, #f5a3bd 48%, #c8984c);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+    }
+
+    .date-box strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(4.4rem, 12vw, 7rem);
+      line-height: 0.9;
+    }
+
+    .date-box span {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .countdown div {
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+    }
+
+    .countdown b {
+      display: block;
+      color: var(--rose-dark);
+      font-size: 1.4rem;
+    }
+
+    .countdown small {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .section-title {
+      margin: 38px 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      color: #7a153e;
+      text-align: center;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: 8px;
+      min-height: 210px;
+      padding: 22px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease, background 0.25s ease;
+    }
+
+    .card:hover,
+    .card.open {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+    }
+
+    .card h3 {
+      margin: 12px 0 8px;
+      color: var(--rose-dark);
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .hidden-note {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(216, 79, 134, 0.22);
+      color: #553243;
+      font-weight: 600;
+    }
+
+    .card.open .hidden-note {
+      display: block;
+    }
+
+    .promise {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini {
+      border-radius: 8px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .mini b {
+      color: var(--rose-dark);
+    }
+
+    .question {
+      margin-top: 24px;
+      text-align: center;
+      padding: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+    }
+
+    .question h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #7a153e;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+    }
+
+    .answer-row {
+      position: relative;
+      min-height: 68px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    #noBtn {
+      position: relative;
+    }
+
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 8;
+      background: rgba(58, 36, 48, 0.35);
+    }
+
+    .modal-wrap.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(520px, 100%);
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      animation: pop 0.35s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal h2 {
+      margin: 0 0 10px;
+      color: var(--rose-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.3rem;
+    }
+
+    .petal {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(216, 79, 134, 0.82);
+      z-index: 10;
+      pointer-events: none;
+      animation: burst 1.15s ease-out forwards;
+      box-shadow: 0 6px 16px rgba(165, 31, 88, 0.18);
+    }
+
+    @keyframes burst {
+      to {
+        transform: translate(var(--x), var(--y)) rotate(45deg) scale(0.15);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .timeline,
+      .promise {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true" id="sparkles"></div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="letter">
+        <p class="eyebrow">O invitație mică pentru o zi mare</p>
+        <h1>Joi, doar noi doi.</h1>
+        <p class="lead">
+          M-am gândit că o zi frumoasă merită trăită încet, cu liniște, conversații bune
+          și momente pe care să le ținem minte. Așa că te invit joi, 06.08.2026, la o
+          ieșire în doi pentru toată ziua: începem cu Zoo, ne plimbăm, facem câteva poze,
+          iar seara o încheiem cu o cină frumoasă la restaurant.
+        </p>
+        <p class="lead">
+          Nu promit o zi perfectă, dar promit să fiu prezent, atent și sincer bucuros
+          că pot petrece timpul acesta cu tine.
+        </p>
+        <p class="signature">Cu drag, de la mine pentru tine</p>
+        <div class="actions">
+          <button class="btn" id="revealBtn">Deschide programul</button>
+          <button class="btn secondary" id="loveBtn">Marchează momentul</button>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Detalii pentru joi">
+        <div class="date-box">
+          <div>
+            <span>Joi</span>
+            <strong>06</strong>
+            <span>August 2026</span>
+          </div>
+        </div>
+        <div class="countdown" id="countdown">
+          <div><b>0</b><small>zile</small></div>
+          <div><b>0</b><small>ore</small></div>
+          <div><b>0</b><small>minute</small></div>
+          <div><b>0</b><small>secunde</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <h2 class="section-title" id="program">Planul pentru joi</h2>
+    <section class="timeline">
+      <article class="card">
+        <div class="icon">01</div>
+        <h3>Dimineața</h3>
+        <p>Ne întâlnim frumos, fără grabă, cu chef de plimbare și o zi întreagă doar pentru noi.</p>
+        <div class="hidden-note">Începem simplu, cu timp pentru noi și fără grabă.</div>
+      </article>
+      <article class="card">
+        <div class="icon">02</div>
+        <h3>Zoo</h3>
+        <p>Facem o plimbare printre alei, ne uităm la animale, povestim și strângem amintiri simple.</p>
+        <div class="hidden-note">O plimbare relaxată, conversații ușoare și fotografii de păstrat.</div>
+      </article>
+      <article class="card">
+        <div class="icon">03</div>
+        <h3>Seara</h3>
+        <p>Încheiem ziua cu o cină la restaurant, lumină caldă, ceva bun și conversații numai ale noastre.</p>
+        <div class="hidden-note">Seara o păstrăm pentru o cină liniștită și o atmosferă frumoasă.</div>
+      </article>
+    </section>
+
+    <section class="promise">
+      <div class="mini"><b>Ce aduc eu:</b> grijă, dispoziție bună, planul zilei și dorința sinceră să fie o amintire frumoasă.</div>
+      <div class="mini"><b>Ce aș vrea de la tine:</b> un răspuns sincer și prezența ta.</div>
+    </section>
+
+    <section class="question">
+      <h2>Vrei să fii partenera mea de joi?</h2>
+      <p>Alege răspunsul care ți se potrivește. Eu sper, desigur, să fie un da.</p>
+      <div class="answer-row">
+        <button class="btn" id="yesBtn">Da, vin cu tine</button>
+        <button class="btn secondary" id="noBtn">Nu știu încă</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Mă bucur mult.</h2>
+      <p>
+        Atunci joi, 06.08.2026, ziua e rezervată pentru noi doi: Zoo, cină și multe momente
+        frumoase între ele. Abia aștept.
+      </p>
+      <button class="btn" id="closeModal">Închide</button>
+    </div>
+  </div>
+
+  <script>
+    const sparkles = document.getElementById("sparkles");
+    const cards = document.querySelectorAll(".card");
+    const modalWrap = document.getElementById("modalWrap");
+    const noBtn = document.getElementById("noBtn");
+    const countdown = document.getElementById("countdown");
+
+    for (let i = 0; i < 34; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = "sparkle";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.animationDuration = 7 + Math.random() * 9 + "s";
+      dot.style.animationDelay = Math.random() * -14 + "s";
+      dot.style.opacity = 0.3 + Math.random() * 0.6;
+      sparkles.appendChild(dot);
+    }
+
+    function makePetals(x, y, amount = 18) {
+      for (let i = 0; i < amount; i += 1) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.style.left = x + "px";
+        petal.style.top = y + "px";
+        petal.style.setProperty("--x", (Math.random() * 260 - 130) + "px");
+        petal.style.setProperty("--y", (Math.random() * -240 - 40) + "px");
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 1200);
+      }
+    }
+
+    document.getElementById("revealBtn").addEventListener("click", () => {
+      document.getElementById("program").scrollIntoView({ behavior: "smooth", block: "start" });
+      cards.forEach((card, index) => {
+        setTimeout(() => card.classList.add("open"), index * 180);
+      });
+    });
+
+    document.getElementById("loveBtn").addEventListener("click", event => {
+      makePetals(event.clientX, event.clientY, 24);
+    });
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => card.classList.toggle("open"));
+    });
+
+    document.getElementById("yesBtn").addEventListener("click", event => {
+      modalWrap.classList.add("show");
+      makePetals(event.clientX, event.clientY, 44);
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modalWrap.classList.remove("show");
+    });
+
+    modalWrap.addEventListener("click", event => {
+      if (event.target === modalWrap) modalWrap.classList.remove("show");
+    });
+
+    noBtn.addEventListener("mouseenter", () => {
+      const maxX = Math.max(0, window.innerWidth - noBtn.offsetWidth - 28);
+      const maxY = Math.max(0, window.innerHeight - noBtn.offsetHeight - 28);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = Math.random() * maxX + 14 + "px";
+      noBtn.style.top = Math.random() * maxY + 14 + "px";
+      noBtn.textContent = "Poate mai târziu";
+    });
+
+    noBtn.addEventListener("click", event => {
+      event.preventDefault();
+      makePetals(event.clientX, event.clientY, 12);
+      noBtn.textContent = "Poate totuși da";
+    });
+
+    function updateCountdown() {
+      const target = new Date("2026-08-06T10:00:00");
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      const values = [days, hours, minutes, seconds];
+      countdown.querySelectorAll("b").forEach((item, index) => {
+        item.textContent = String(values[index]).padStart(2, "0");
+      });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
